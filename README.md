@@ -16,6 +16,8 @@
 
 ## 📸 Preview
 
+![Tech Dark theme preview](asset/tech_dark.png)
+
 The generated catalog features:
 - Sidebar category filtering
 - Real-time search
