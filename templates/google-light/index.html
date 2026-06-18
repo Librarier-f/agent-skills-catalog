@@ -1,0 +1,1009 @@
+<!--
+  Google Light Design System — Example Page
+  风格来源: Google Material Design + Google Sans 排版
+  关键 token: #4285f4 (蓝), #f8f9fa (背景), Roboto + Google Sans, 12px 圆角
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Light — Design Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <style>
+    /* ===== Reset ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== Design Tokens ===== */
+    :root {
+      /* Background */
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fa;
+      --bg-tertiary: #f1f3f4;
+      --bg-elevated: #ffffff;
+
+      /* Text */
+      --text-primary: #202124;
+      --text-secondary: #5f6368;
+      --text-tertiary: #9aa0a6;
+      --text-on-color: #ffffff;
+
+      /* Google Colors */
+      --google-blue: #4285f4;
+      --google-red: #ea4335;
+      --google-yellow: #fbbc05;
+      --google-green: #34a853;
+
+      /* Light Variants */
+      --blue-light: #e8f0fe;
+      --red-light: #fce8e6;
+      --yellow-light: #fef7e0;
+      --green-light: #e6f4ea;
+
+      /* Border */
+      --border-default: #dadce0;
+      --border-light: #e8eaed;
+      --border-focus: #4285f4;
+
+      /* Elevation */
+      --elevation-1: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+      --elevation-2: 0 1px 2px 0 rgba(60,64,67,0.3), 0 2px 6px 2px rgba(60,64,67,0.15);
+      --elevation-3: 0 4px 8px 3px rgba(60,64,67,0.15), 0 1px 3px rgba(60,64,67,0.3);
+      --elevation-4: 0 6px 10px 4px rgba(60,64,67,0.15), 0 2px 3px rgba(60,64,67,0.3);
+
+      /* Typography */
+      --font-display: 'Google Sans', 'Roboto', 'Noto Sans SC', -apple-system, sans-serif;
+      --font-body: 'Roboto', 'Noto Sans SC', -apple-system, sans-serif;
+
+      /* Spacing */
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+      --space-12: 48px; --space-16: 64px;
+
+      /* Radius */
+      --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+
+      /* Motion */
+      --motion-standard: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --motion-enter: 300ms cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-primary);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 var(--space-10);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-logo .dot-blue { color: var(--google-blue); }
+    .nav-logo .dot-red { color: var(--google-red); }
+    .nav-logo .dot-yellow { color: var(--google-yellow); }
+    .nav-logo .dot-green { color: var(--google-green); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .nav-link {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background var(--motion-standard), color var(--motion-standard);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      background: var(--blue-light);
+      color: var(--google-blue);
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      text-align: center;
+      padding: var(--space-16) var(--space-6);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-light);
+      color: #1967d2;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 44px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      color: var(--text-primary);
+      margin-bottom: var(--space-5);
+    }
+
+    .hero h1 strong {
+      font-weight: 500;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-8);
+    }
+
+    /* ===== Search Bar ===== */
+    .search-container {
+      max-width: 584px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-bar {
+      width: 100%;
+      background: var(--bg-tertiary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-full);
+      padding: 14px 56px 14px 20px;
+      font-size: 16px;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      outline: none;
+      transition: background var(--motion-standard), box-shadow var(--motion-standard);
+    }
+
+    .search-bar::placeholder { color: var(--text-tertiary); }
+
+    .search-bar:focus {
+      background: var(--bg-primary);
+      box-shadow: var(--elevation-2);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--google-blue);
+      cursor: pointer;
+    }
+
+    /* ===== Action Buttons ===== */
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      font-family: var(--font-body);
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      transition: box-shadow var(--motion-standard), background var(--motion-standard);
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-filled {
+      background: var(--google-blue);
+      color: var(--text-on-color);
+    }
+    .btn-filled:hover { box-shadow: var(--elevation-1); }
+
+    .btn-outlined {
+      background: transparent;
+      color: var(--google-blue);
+      border: 1px solid var(--border-default);
+    }
+    .btn-outlined:hover { background: var(--bg-secondary); }
+
+    .btn-text {
+      background: transparent;
+      color: var(--google-blue);
+      border: none;
+      padding: 10px 12px;
+    }
+    .btn-text:hover { background: var(--blue-light); }
+
+    /* ===== Color Palette ===== */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-16) var(--space-10);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    /* ===== Feature Cards ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .feature-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      transition: box-shadow var(--motion-standard), border-color var(--motion-standard);
+      cursor: pointer;
+    }
+
+    .feature-card:hover {
+      box-shadow: var(--elevation-1);
+      border-color: transparent;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+      font-size: 24px;
+    }
+
+    .feature-icon.blue { background: var(--blue-light); color: #1967d2; }
+    .feature-icon.red { background: var(--red-light); color: #c5221f; }
+    .feature-icon.yellow { background: var(--yellow-light); color: #e37400; }
+    .feature-icon.green { background: var(--green-light); color: #137333; }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===== Color Swatches ===== */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+
+    .swatch {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .swatch-color {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .swatch-info {
+      padding: 12px 16px;
+    }
+
+    .swatch-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .swatch-hex {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-family: monospace;
+      margin-top: 2px;
+    }
+
+    /* ===== Typography ===== */
+    .type-specimen {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .type-row:last-child { border-bottom: none; }
+
+    .type-label {
+      width: 120px;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+    }
+
+    .type-display { font-family: var(--font-display); font-size: 40px; font-weight: 400; letter-spacing: -0.5px; line-height: 1.2; }
+    .type-h1 { font-family: var(--font-display); font-size: 32px; font-weight: 400; letter-spacing: -0.25px; line-height: 1.25; }
+    .type-h2 { font-family: var(--font-display); font-size: 24px; font-weight: 400; line-height: 1.333; }
+    .type-h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; letter-spacing: 0.15px; line-height: 1.4; }
+    .type-body { font-size: 16px; font-weight: 400; letter-spacing: 0.15px; line-height: 1.5; }
+    .type-caption { font-size: 12px; font-weight: 400; letter-spacing: 0.4px; line-height: 1.333; color: var(--text-secondary); }
+
+    /* ===== Chips ===== */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--motion-standard);
+      border: 1px solid transparent;
+    }
+
+    .chip-blue { background: var(--blue-light); color: #1967d2; }
+    .chip-red { background: var(--red-light); color: #c5221f; }
+    .chip-yellow { background: var(--yellow-light); color: #e37400; }
+    .chip-green { background: var(--green-light); color: #137333; }
+    .chip-outline { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-default); }
+
+    /* ===== Button Showcase ===== */
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .button-label {
+      width: 100px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--motion-standard);
+    }
+
+    .icon-btn:hover { background: var(--bg-tertiary); }
+
+    .fab {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-xl);
+      border: none;
+      background: var(--google-blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--elevation-2);
+      transition: box-shadow var(--motion-standard);
+    }
+
+    .fab:hover { box-shadow: var(--elevation-3); }
+
+    /* ===== Input ===== */
+    .input-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .input-field {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color var(--motion-standard);
+    }
+
+    .input-field:focus {
+      border-color: var(--border-focus);
+      border-width: 2px;
+      padding: 13px 15px;
+    }
+
+    .input-field::placeholder { color: var(--text-tertiary); }
+
+    .input-helper {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    /* ===== Cards Section ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+
+    .card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--motion-standard), border-color var(--motion-standard);
+    }
+
+    .card:hover {
+      box-shadow: var(--elevation-1);
+      border-color: transparent;
+    }
+
+    .card-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .card-img.gradient-1 { background: linear-gradient(135deg, #4285f4 0%, #34a853 100%); color: white; }
+    .card-img.gradient-2 { background: linear-gradient(135deg, #ea4335 0%, #fbbc05 100%); color: white; }
+    .card-img.gradient-3 { background: linear-gradient(135deg, #4285f4 0%, #ea4335 50%, #fbbc05 100%); color: white; }
+    .card-img.gradient-4 { background: linear-gradient(135deg, #34a853 0%, #4285f4 100%); color: white; }
+
+    .card-body { padding: var(--space-5); }
+
+    .card-body h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      padding: 0 var(--space-5) var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    /* ===== Stats ===== */
+    .stats-bar {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-10);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-8);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-light);
+      padding: var(--space-10);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+
+    .footer-link {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--motion-standard);
+    }
+
+    .footer-link:hover { color: var(--text-primary); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* ===== Separator ===== */
+    .color-bar {
+      height: 4px;
+      display: flex;
+    }
+    .color-bar span { flex: 1; }
+    .color-bar .bar-blue { background: var(--google-blue); }
+    .color-bar .bar-red { background: var(--google-red); }
+    .color-bar .bar-yellow { background: var(--google-yellow); }
+    .color-bar .bar-green { background: var(--google-green); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .nav { padding: 0 var(--space-4); }
+      .hero { padding: var(--space-10) var(--space-4); }
+      .hero h1 { font-size: 32px; }
+      .section { padding: var(--space-10) var(--space-4); }
+      .features-grid { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Google 四色装饰条 -->
+  <div class="color-bar">
+    <span class="bar-blue"></span>
+    <span class="bar-red"></span>
+    <span class="bar-yellow"></span>
+    <span class="bar-green"></span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a class="nav-logo" href="#">
+      <span class="dot-blue">G</span><span class="dot-red">o</span><span class="dot-yellow">o</span><span class="dot-blue">g</span><span class="dot-green">l</span><span class="dot-red">e</span>
+      <span style="color: var(--text-secondary); font-weight: 400; margin-left: 4px;">Design</span>
+    </a>
+    <div class="nav-links">
+      <button class="nav-link active">概览</button>
+      <button class="nav-link">组件</button>
+      <button class="nav-link">Token</button>
+      <button class="nav-link">资源</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="material-symbols-rounded" style="font-size:18px">auto_awesome</span>
+      Material You 设计系统
+    </div>
+    <h1>构建清晰、<strong>友好</strong>、<br>充满活力的界面</h1>
+    <p>基于 Google 设计语言，以白色为画布，用四色点亮每一个交互细节。<br>干净、精准、触手可及。</p>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+      <input type="text" class="search-bar" placeholder="搜索组件、Token 或指南…">
+      <span class="material-symbols-rounded search-icon">search</span>
+    </div>
+
+    <!-- Actions -->
+    <div class="hero-actions">
+      <button class="btn btn-filled">
+        <span class="material-symbols-rounded" style="font-size:18px">rocket_launch</span>
+        开始使用
+      </button>
+      <button class="btn btn-outlined">
+        <span class="material-symbols-rounded" style="font-size:18px">code</span>
+        查看代码
+      </button>
+      <button class="btn btn-text">了解更多 →</button>
+    </div>
+  </section>
+
+  <!-- Color Bar Divider -->
+  <div class="color-bar" style="max-width: 200px; margin: 0 auto; border-radius: 2px; overflow: hidden;">
+    <span class="bar-blue"></span>
+    <span class="bar-red"></span>
+    <span class="bar-yellow"></span>
+    <span class="bar-green"></span>
+  </div>
+
+  <!-- Features -->
+  <section class="section">
+    <h2 class="section-title">设计原则</h2>
+    <p class="section-desc">Google 设计语言的四个核心支柱</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon blue">
+          <span class="material-symbols-rounded">palette</span>
+        </div>
+        <h3>色彩活力</h3>
+        <p>Google 四色作为点缀，在大面积白色画布上创造视觉焦点与品牌识别。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon red">
+          <span class="material-symbols-rounded">text_fields</span>
+        </div>
+        <h3>排版清晰</h3>
+        <p>Google Sans 用于标题，Roboto 用于正文，建立清晰的信息层级。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon yellow">
+          <span class="material-symbols-rounded">layers</span>
+        </div>
+        <h3>层次分明</h3>
+        <p>通过 5 级 Elevation 阴影系统，直观表达界面元素的深度关系。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green">
+          <span class="material-symbols-rounded">touch_app</span>
+        </div>
+        <h3>交互友好</h3>
+        <p>大圆角、柔和阴影、200ms 标准过渡，让每一次点击都舒适自然。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue">
+          <span class="material-symbols-rounded">grid_view</span>
+        </div>
+        <h3>系统化</h3>
+        <p>4px 基础间距单位，12 栏栅格，所有尺寸皆可推导，保持一致性。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon red">
+          <span class="material-symbols-rounded">accessibility_new</span>
+        </div>
+        <h3>无障碍</h3>
+        <p>WCAG AA 对比度、48px 触摸目标、清晰的聚焦环，人人都能使用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section" style="padding-top: 0;">
+    <div class="stats-bar">
+      <div><div class="stat-number">4</div><div class="stat-label">品牌色彩</div></div>
+      <div><div class="stat-number">5</div><div class="stat-label">阴影层级</div></div>
+      <div><div class="stat-number">8</div><div class="stat-label">间距档位</div></div>
+      <div><div class="stat-number">200ms</div><div class="stat-label">标准动效</div></div>
+    </div>
+  </section>
+
+  <!-- Color Palette -->
+  <section class="section">
+    <h2 class="section-title">颜色系统</h2>
+    <p class="section-desc">品牌四色 + 浅色变体，白色画布上的活力点缀</p>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4285f4;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Google Blue</div><div class="swatch-hex">#4285f4</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ea4335;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Google Red</div><div class="swatch-hex">#ea4335</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#fbbc05; color:#202124;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Google Yellow</div><div class="swatch-hex">#fbbc05</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#34a853;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Google Green</div><div class="swatch-hex">#34a853</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#e8f0fe; color:#1967d2;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Blue Light</div><div class="swatch-hex">#e8f0fe</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#fce8e6; color:#c5221f;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Red Light</div><div class="swatch-hex">#fce8e6</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#fef7e0; color:#e37400;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Yellow Light</div><div class="swatch-hex">#fef7e0</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#e6f4ea; color:#137333;">Aa</div>
+        <div class="swatch-info"><div class="swatch-name">Green Light</div><div class="swatch-hex">#e6f4ea</div></div>
+      </div>
+    </div>
+
+    <!-- Chips -->
+    <h2 class="section-title" style="margin-top: var(--space-12);">Chips / Tags</h2>
+    <p class="section-desc">用于分类、筛选、状态标签</p>
+    <div class="chips">
+      <span class="chip chip-blue">设计系统</span>
+      <span class="chip chip-red">紧急</span>
+      <span class="chip chip-yellow">待审核</span>
+      <span class="chip chip-green">已完成</span>
+      <span class="chip chip-outline">
+        <span class="material-symbols-rounded" style="font-size:16px">close</span>
+        可关闭
+      </span>
+      <span class="chip chip-blue">
+        <span class="material-symbols-rounded" style="font-size:16px">star</span>
+        收藏
+      </span>
+    </div>
+  </section>
+
+  <!-- Typography -->
+  <section class="section">
+    <h2 class="section-title">字体层级</h2>
+    <p class="section-desc">Google Sans · Roboto · 从 40px Display 到 12px Caption</p>
+    <div class="type-specimen">
+      <div class="type-row">
+        <div class="type-label">Display</div>
+        <div class="type-display">清晰友好</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">H1</div>
+        <div class="type-h1">页面标题 Page Title</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">H2</div>
+        <div class="type-h2">区块标题 Section Title</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">H3</div>
+        <div class="type-h3">卡片标题 Card Title</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Body</div>
+        <div class="type-body">正文文字，用于主要内容描述。The quick brown fox jumps over the lazy dog.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Caption</div>
+        <div class="type-caption">辅助说明文字 · 12px · letter-spacing: 0.4px</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buttons -->
+  <section class="section">
+    <h2 class="section-title">按钮系统</h2>
+    <p class="section-desc">Filled / Outlined / Text / Icon / FAB</p>
+
+    <div class="button-row">
+      <div class="button-label">Filled</div>
+      <button class="btn btn-filled">主要操作</button>
+      <button class="btn btn-filled" style="background: var(--google-green);">确认</button>
+      <button class="btn btn-filled" style="background: var(--google-red);">删除</button>
+    </div>
+
+    <div class="button-row">
+      <div class="button-label">Outlined</div>
+      <button class="btn btn-outlined">次要操作</button>
+      <button class="btn btn-outlined">取消</button>
+    </div>
+
+    <div class="button-row">
+      <div class="button-label">Text</div>
+      <button class="btn btn-text">了解更多</button>
+      <button class="btn btn-text">跳过</button>
+    </div>
+
+    <div class="button-row">
+      <div class="button-label">Icon</div>
+      <button class="icon-btn"><span class="material-symbols-rounded">favorite</span></button>
+      <button class="icon-btn"><span class="material-symbols-rounded">share</span></button>
+      <button class="icon-btn"><span class="material-symbols-rounded">more_vert</span></button>
+    </div>
+
+    <div class="button-row">
+      <div class="button-label">FAB</div>
+      <button class="fab"><span class="material-symbols-rounded">add</span></button>
+      <button class="fab" style="background: var(--google-green);"><span class="material-symbols-rounded">edit</span></button>
+    </div>
+  </section>
+
+  <!-- Inputs -->
+  <section class="section">
+    <h2 class="section-title">输入框</h2>
+    <p class="section-desc">清晰的聚焦态与友好的圆角</p>
+
+    <div class="input-group">
+      <label class="input-label">邮箱地址</label>
+      <input type="email" class="input-field" placeholder="you@example.com">
+      <div class="input-helper">我们不会分享你的邮箱地址</div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">搜索</label>
+      <div style="position: relative; max-width: 400px;">
+        <input type="text" class="input-field" style="padding-left: 44px;" placeholder="输入关键词…">
+        <span class="material-symbols-rounded" style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-tertiary);">search</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards -->
+  <section class="section">
+    <h2 class="section-title">卡片</h2>
+    <p class="section-desc">边框卡片 + 悬停阴影提升</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-img gradient-1">Material Design</div>
+        <div class="card-body">
+          <h3>Material You</h3>
+          <p>新一代 Material 设计语言，支持动态取色与个性化主题，让每个界面都独一无二。</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">设计系统</span>
+          <button class="btn btn-text" style="padding: 4px 8px; font-size: 13px;">查看详情</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img gradient-2">Google Colors</div>
+        <div class="card-body">
+          <h3>四色体系</h3>
+          <p>蓝、红、黄、绿——四个颜色承载了整个 Google 生态系统的品牌识别。</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">品牌</span>
+          <button class="btn btn-text" style="padding: 4px 8px; font-size: 13px;">查看详情</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img gradient-3">Typography</div>
+        <div class="card-body">
+          <h3>Google Sans + Roboto</h3>
+          <p>标题用 Google Sans 展现品牌个性，正文用 Roboto 确保极致的可读性。</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">字体</span>
+          <button class="btn btn-text" style="padding: 4px 8px; font-size: 13px;">查看详情</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img gradient-4">Elevation</div>
+        <div class="card-body">
+          <h3>阴影层级</h3>
+          <p>5 级 Elevation 系统，从平面到浮动，每一层阴影都传达着不同的交互含义。</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-tag">组件</span>
+          <button class="btn btn-text" style="padding: 4px 8px; font-size: 13px;">查看详情</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="color-bar">
+    <span class="bar-blue"></span>
+    <span class="bar-red"></span>
+    <span class="bar-yellow"></span>
+    <span class="bar-green"></span>
+  </div>
+  <footer class="footer">
+    <div class="footer-links">
+      <a class="footer-link" href="#">隐私政策</a>
+      <a class="footer-link" href="#">服务条款</a>
+      <a class="footer-link" href="#">关于我们</a>
+      <a class="footer-link" href="#">GitHub</a>
+    </div>
+    <div class="footer-copy">Google Light Design Template · Built with ❤️ and Material Design tokens</div>
+  </footer>
+
+</body>
+</html>

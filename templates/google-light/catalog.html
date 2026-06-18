@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="{html_lang}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{page_title}</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   skills-catalog — Google Light reference catalog
+   Stack: Native CSS, no dependencies
+   Tokens: Google Sans + Roboto, #4285f4 blue, #f8f9fa surface
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* Background */
+  --bg-root: #ffffff; --bg-surface: #f8f9fa; --bg-elevated: #ffffff;
+  --bg-hover: #f1f3f4;
+  /* Border */
+  --border: #dadce0; --border-subtle: #e8eaed;
+  --border-focus: #4285f4;
+  /* Text */
+  --text-1: #202124; --text-2: #5f6368; --text-3: #9aa0a6;
+  /* Accent (Google Blue) */
+  --accent: #4285f4; --accent-dim: rgba(66,133,244,0.08);
+  --accent-text: #1967d2;
+  /* Google Colors */
+  --google-red: #ea4335; --google-yellow: #fbbc05; --google-green: #34a853;
+  --blue-light: #e8f0fe; --red-light: #fce8e6; --yellow-light: #fef7e0; --green-light: #e6f4ea;
+  /* Typography */
+  --font-body: 'Roboto', 'Noto Sans SC', -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Google Sans', 'Roboto', 'Noto Sans SC', -apple-system, sans-serif;
+  --font-mono: 'Roboto Mono', 'JetBrains Mono', 'SF Mono', monospace;
+  /* Radius */
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 9999px;
+  /* Elevation */
+  --elevation-1: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  --elevation-2: 0 1px 2px 0 rgba(60,64,67,0.3), 0 2px 6px 2px rgba(60,64,67,0.15);
+  --elevation-3: 0 4px 8px 3px rgba(60,64,67,0.15), 0 1px 3px rgba(60,64,67,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body); background: var(--bg-root);
+  color: var(--text-1); line-height: 1.6; min-height: 100dvh;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+
+/* ── Google 四色装饰条 ──────────────────────────────── */
+.color-bar { height: 3px; display: flex; }
+.color-bar span { flex: 1; }
+.bar-blue { background: var(--accent); }
+.bar-red { background: var(--google-red); }
+.bar-yellow { background: var(--google-yellow); }
+.bar-green { background: var(--google-green); }
+
+/* ── Layout ─────────────────────────────────────────── */
+.app {
+  display: grid; grid-template-columns: 280px 1fr;
+  grid-template-rows: auto 1fr; min-height: 100dvh;
+}
+
+/* ── Header ──────────────────────────────────────────── */
+.header {
+  grid-column: 1 / -1; display: flex; align-items: center;
+  justify-content: space-between; padding: 12px 28px;
+  border-bottom: 1px solid var(--border-subtle); background: var(--bg-root);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  display: flex; align-items: center; gap: 1px;
+  font-family: var(--font-display); font-size: 20px; font-weight: 500;
+}
+.logo-mark .l-blue { color: var(--accent); }
+.logo-mark .l-red { color: var(--google-red); }
+.logo-mark .l-yellow { color: var(--google-yellow); }
+.logo-mark .l-green { color: var(--google-green); }
+.header-title {
+  font-family: var(--font-display); font-size: 16px; font-weight: 400;
+  color: var(--text-2); margin-left: 6px; letter-spacing: -0.01em;
+}
+.header-meta {
+  font-size: 12px; color: var(--text-3);
+  display: flex; align-items: center; gap: 12px;
+}
+.header-meta .sep { color: var(--border); }
+.header-stat { color: var(--text-2); }
+.header-stat strong { color: var(--accent-text); font-weight: 500; }
+
+/* ── Sidebar ────────────────────────────────────────── */
+.sidebar {
+  border-right: 1px solid var(--border-subtle); background: var(--bg-root);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.search-box { padding: 16px; border-bottom: 1px solid var(--border-subtle); }
+.search-input-wrap { position: relative; }
+.search-input-wrap .material-symbols-rounded {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 18px; color: var(--text-3);
+  pointer-events: none; transition: color 0.2s;
+}
+.search-input-wrap:focus-within .material-symbols-rounded { color: var(--accent); }
+#searchInput {
+  width: 100%; padding: 10px 14px 10px 42px; font-size: 14px;
+  font-family: var(--font-body); color: var(--text-1);
+  background: var(--bg-surface); border: 1px solid transparent;
+  border-radius: var(--radius-full); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+#searchInput::placeholder { color: var(--text-3); }
+#searchInput:focus {
+  background: var(--bg-root); border-color: transparent;
+  box-shadow: var(--elevation-2);
+}
+.search-hint {
+  margin-top: 8px; display: flex; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--text-3);
+}
+.search-hint kbd {
+  font-family: var(--font-mono); font-size: 10px; padding: 2px 6px;
+  border-radius: var(--radius-sm); background: var(--bg-surface);
+  border: 1px solid var(--border); color: var(--text-2);
+}
+
+/* Category list */
+.cat-section {
+  padding: 12px 0; flex: 1; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.cat-section::-webkit-scrollbar { width: 4px; }
+.cat-section::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.cat-label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-3); padding: 0 16px 8px;
+}
+.cat-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 16px; border: none; background: transparent;
+  color: var(--text-2); font-family: var(--font-body); font-size: 13px;
+  cursor: pointer; text-align: left;
+  transition: background 0.15s, color 0.15s; position: relative;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+.cat-btn:hover { background: var(--bg-hover); color: var(--text-1); }
+.cat-btn.active { background: var(--accent-dim); color: var(--accent-text); }
+.cat-btn.active::before {
+  content: ''; position: absolute; left: 0; top: 4px; bottom: 4px;
+  width: 3px; background: var(--accent); border-radius: 0 3px 3px 0;
+}
+.cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.cat-name { flex: 1; }
+.cat-count {
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-3);
+  background: var(--bg-surface); padding: 2px 8px; border-radius: var(--radius-full);
+  min-width: 24px; text-align: center;
+}
+.cat-btn.active .cat-count {
+  color: var(--accent-text); background: rgba(66,133,244,0.12);
+}
+
+/* ── Main Content ───────────────────────────────────── */
+.main { overflow-y: auto; padding: 0; }
+
+/* Workflows */
+.workflows-bar {
+  padding: 20px 28px; border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-root);
+}
+.workflows-bar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.workflows-bar-title {
+  font-family: var(--font-display); font-size: 13px; font-weight: 500;
+  color: var(--text-2); letter-spacing: 0.02em;
+}
+.workflows-bar-hint { font-size: 12px; color: var(--text-3); }
+.workflow-scroll {
+  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.workflow-scroll::-webkit-scrollbar { height: 3px; }
+.workflow-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.wf-chip {
+  display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-full); cursor: pointer; transition: all 0.15s;
+  white-space: nowrap; flex-shrink: 0;
+}
+.wf-chip:hover {
+  background: var(--bg-root); border-color: var(--border-focus);
+  box-shadow: var(--elevation-1);
+}
+.wf-chip.active {
+  background: var(--accent-dim); border-color: rgba(66,133,244,0.3);
+}
+.wf-chip-icon { font-size: 14px; line-height: 1; }
+.wf-chip-title { font-size: 13px; font-weight: 500; color: var(--text-1); }
+.wf-chip-count {
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-3);
+  background: var(--bg-surface); padding: 1px 6px; border-radius: var(--radius-full);
+}
+.wf-chip.active .wf-chip-count {
+  background: rgba(66,133,244,0.15); color: var(--accent-text);
+}
+
+/* Content header */
+.content-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px; border-bottom: 1px solid var(--border-subtle);
+  position: sticky; top: 0; background: var(--bg-root); z-index: 10;
+}
+.content-title {
+  font-family: var(--font-display); font-size: 15px; font-weight: 500;
+  color: var(--text-1); display: flex; align-items: center; gap: 10px;
+}
+.content-count { font-size: 12px; color: var(--text-3); }
+.content-count strong { color: var(--accent-text); font-weight: 500; }
+.back-btn {
+  font-family: var(--font-body); font-size: 13px; padding: 6px 16px;
+  border-radius: var(--radius-full); border: 1px solid var(--border);
+  background: var(--bg-root); color: var(--accent-text);
+  cursor: pointer; transition: all 0.15s; display: none;
+}
+.back-btn:hover {
+  background: var(--bg-hover); border-color: var(--border-focus);
+}
+
+/* Sort */
+.sort-wrap { display: flex; align-items: center; gap: 8px; }
+.sort-label {
+  font-size: 12px; color: var(--text-3);
+  white-space: nowrap;
+}
+.sort-select {
+  font-family: var(--font-body); font-size: 12px;
+  padding: 6px 30px 6px 12px; border-radius: var(--radius-full);
+  border: 1px solid var(--border); background: var(--bg-root);
+  color: var(--text-2); cursor: pointer; outline: none;
+  transition: border-color 0.15s, color 0.15s;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%239aa0a6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.sort-select:hover { border-color: var(--border-focus); color: var(--text-1); }
+.sort-select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-dim); }
+.sort-select option { background: var(--bg-root); color: var(--text-1); }
+
+/* ── Skill Cards ────────────────────────────────────── */
+.cards-area { padding: 16px 28px 40px; }
+.cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.skill-card {
+  background: var(--bg-root); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px 20px;
+  cursor: default; transition: box-shadow 0.2s, border-color 0.2s;
+  position: relative; animation: card-in 0.3s ease both;
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.skill-card:hover {
+  border-color: transparent;
+  box-shadow: var(--elevation-1);
+}
+.skill-card.hidden { display: none; }
+.card-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.skill-name {
+  font-family: var(--font-display); font-size: 13px; font-weight: 500;
+  color: var(--accent-text); background: var(--blue-light);
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+.skill-cat-tag {
+  font-size: 11px; color: var(--text-3);
+  background: var(--bg-surface); padding: 2px 8px; border-radius: var(--radius-full);
+  margin-left: auto;
+}
+.skill-source-tag {
+  font-size: 10px; color: var(--text-3);
+  background: var(--bg-surface); padding: 2px 6px; border-radius: var(--radius-sm);
+}
+.purpose {
+  font-size: 13px; color: var(--text-2); line-height: 1.6;
+  margin-bottom: 10px; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.when-block { padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+.when-label {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; color: var(--text-3);
+  font-weight: 500; margin-bottom: 4px;
+}
+.when-label .material-symbols-rounded { font-size: 14px; }
+.when {
+  font-size: 12px; color: var(--text-3); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Category accent — left colored strip */
+.skill-card {
+  border-left: 3px solid var(--card-accent, var(--accent));
+}
+
+/* Subcategory headings */
+.subcat-heading {
+  grid-column: 1 / -1; font-family: var(--font-display); font-size: 13px;
+  font-weight: 500; color: var(--text-2); padding: 12px 0 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex; align-items: center; gap: 8px;
+}
+.subcat-heading .badge {
+  font-size: 10px; padding: 2px 8px; border-radius: var(--radius-full);
+  background: var(--accent-dim); color: var(--accent-text);
+  font-weight: 500;
+}
+
+/* Empty state */
+.no-results {
+  grid-column: 1 / -1; text-align: center; padding: 60px 20px;
+  color: var(--text-3);
+}
+.no-results-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.3; }
+.no-results p { font-size: 16px; color: var(--text-2); margin-bottom: 4px; font-family: var(--font-display); }
+.no-results small { font-size: 13px; color: var(--text-3); }
+
+/* Workflow detail */
+.wf-detail {
+  display: none; padding: 18px 28px; background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.wf-detail.active { display: block; }
+.wf-detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.wf-detail-icon { font-size: 20px; }
+.wf-detail-title {
+  font-family: var(--font-display); font-size: 16px; font-weight: 500;
+  color: var(--text-1);
+}
+.wf-detail-steps { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.wf-step {
+  font-size: 12px; padding: 5px 14px;
+  border-radius: var(--radius-full); background: var(--bg-root);
+  color: var(--text-2); border: 1px solid var(--border);
+}
+.wf-arrow { color: var(--text-3); font-size: 14px; }
+
+/* Footer */
+.footer {
+  grid-column: 1 / -1; text-align: center; padding: 20px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px; color: var(--text-3);
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border-subtle); max-height: none; }
+  .cat-section { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; overflow: visible; }
+  .cat-label { display: none; }
+  .cat-btn {
+    width: auto; padding: 6px 14px; border-radius: var(--radius-full);
+    border: 1px solid var(--border); background: var(--bg-surface); font-size: 12px;
+  }
+  .cat-btn.active { border-color: var(--accent); background: var(--accent-dim); }
+  .cat-btn.active::before { display: none; }
+  .cat-dot { display: none; }
+  .cat-count { display: none; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .workflow-scroll { flex-wrap: nowrap; }
+}
+@media (max-width: 640px) {
+  .header { padding: 12px 16px; }
+  .workflows-bar { padding: 16px; }
+  .cards-area { padding: 12px 16px 32px; }
+  .content-header { padding: 14px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Google 四色装饰条 -->
+<div class="color-bar">
+  <span class="bar-blue"></span><span class="bar-red"></span>
+  <span class="bar-yellow"></span><span class="bar-green"></span>
+</div>
+
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-mark">
+        <span class="l-blue">S</span><span class="l-red">k</span><span class="l-yellow">i</span><span class="l-blue">l</span><span class="l-green">l</span><span class="l-red">s</span>
+      </div>
+      <span class="header-title">{header_title}</span>
+    </div>
+    <div class="header-meta">
+      <span class="header-stat">{header_stat_prefix} <strong id="totalCount">0</strong> {header_stat_suffix}</span>
+      <span class="sep">·</span>
+      <span>{updated_label} {date}</span>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <span class="material-symbols-rounded">search</span>
+        <input type="text" id="searchInput" placeholder="{search_placeholder}" autocomplete="off">
+      </div>
+      <div class="search-hint">
+        <kbd>Ctrl</kbd><kbd>K</kbd> {search_focus_hint}
+      </div>
+    </div>
+    <div class="cat-section">
+      <div class="cat-label">{sidebar_title}</div>
+      <div id="catList"></div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Workflows -->
+    <section class="workflows-bar" id="workflowsSection">
+      <div class="workflows-bar-header">
+        <span class="workflows-bar-title">{workflows_title}</span>
+        <span class="workflows-bar-hint">{workflows_hint}</span>
+      </div>
+      <div class="workflow-scroll" id="workflowList"></div>
+    </section>
+
+    <!-- Workflow detail -->
+    <div class="wf-detail" id="wfDetail">
+      <div class="wf-detail-header">
+        <span class="wf-detail-icon" id="wfDetailIcon"></span>
+        <span class="wf-detail-title" id="wfDetailTitle"></span>
+      </div>
+      <div class="wf-detail-steps" id="wfDetailSteps"></div>
+    </div>
+
+    <!-- Content header -->
+    <div class="content-header">
+      <div class="content-title">
+        <span id="currentTitle">{all_skills_title}</span>
+        <span class="content-count">{shown_count_prefix} <strong id="shownCount">0</strong> {shown_count_suffix}</span>
+      </div>
+      <div class="sort-wrap">
+        <span class="sort-label">{sort_label}</span>
+        <select class="sort-select" id="sortSelect">
+          <option value="default">{sort_default}</option>
+          <option value="name-asc">{sort_name_asc}</option>
+          <option value="name-desc">{sort_name_desc}</option>
+          <option value="cat">{sort_by_cat}</option>
+        </select>
+      </div>
+      <button class="back-btn" id="backBtn">{back_btn}</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards-area">
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  {footer}
+</footer>
+
+<script>
+const categories = {categories_json};
+const skills = {skills_json};
+const workflows = {workflows_json};
+const I18N = {i18n_json};
+
+const catList = document.getElementById('catList');
+const cardsGrid = document.getElementById('cardsGrid');
+const searchInput = document.getElementById('searchInput');
+const currentTitle = document.getElementById('currentTitle');
+const shownCount = document.getElementById('shownCount');
+const totalCount = document.getElementById('totalCount');
+const workflowList = document.getElementById('workflowList');
+const workflowsSection = document.getElementById('workflowsSection');
+const backBtn = document.getElementById('backBtn');
+const sortSelect = document.getElementById('sortSelect');
+const wfDetail = document.getElementById('wfDetail');
+const wfDetailIcon = document.getElementById('wfDetailIcon');
+const wfDetailTitle = document.getElementById('wfDetailTitle');
+const wfDetailSteps = document.getElementById('wfDetailSteps');
+
+let activeCat = 'all';
+let searchQuery = '';
+let activeWorkflow = null;
+let currentSort = 'default';
+
+if (workflows.length === 0) {
+  workflowsSection.style.display = 'none';
+}
+
+function renderWorkflows() {
+  workflowList.innerHTML = workflows.map((wf, i) => `
+    <div class="wf-chip" data-index="${i}">
+      <span class="wf-chip-icon">${wf.icon}</span>
+      <span class="wf-chip-title">${wf.title}</span>
+      <span class="wf-chip-count">${wf.steps.length}</span>
+    </div>
+  `).join('');
+
+  workflowList.querySelectorAll('.wf-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const idx = parseInt(chip.dataset.index);
+      if (activeWorkflow && workflows.indexOf(activeWorkflow) === idx) {
+        activeWorkflow = null;
+        wfDetail.classList.remove('active');
+        workflowList.querySelectorAll('.wf-chip').forEach(c => c.classList.remove('active'));
+        backBtn.style.display = 'none';
+      } else {
+        activeWorkflow = workflows[idx];
+        workflowList.querySelectorAll('.wf-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        backBtn.style.display = 'inline-block';
+        wfDetailIcon.textContent = activeWorkflow.icon;
+        wfDetailTitle.textContent = activeWorkflow.title;
+        wfDetailSteps.innerHTML = activeWorkflow.steps.map((s, j) =>
+          `<span class="wf-step">${s}</span>${j < activeWorkflow.steps.length - 1 ? '<span class="wf-arrow">→</span>' : ''}`
+        ).join('');
+        wfDetail.classList.add('active');
+      }
+      activeCat = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      renderCats();
+      renderCards();
+    });
+  });
+}
+
+function renderCats() {
+  catList.innerHTML = categories.map(c => `
+    <button class="cat-btn ${c.id === activeCat ? 'active' : ''}" data-cat="${c.id}">
+      <span class="cat-dot" style="background:${c.color}"></span>
+      <span class="cat-name">${c.name}</span>
+      <span class="cat-count">${c.count}</span>
+    </button>
+  `).join('');
+
+  catList.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      activeWorkflow = null;
+      wfDetail.classList.remove('active');
+      workflowList.querySelectorAll('.wf-chip').forEach(c => c.classList.remove('active'));
+      backBtn.style.display = 'none';
+      renderCats();
+      renderCards();
+    });
+  });
+}
+
+function renderCards() {
+  let filtered = skills;
+
+  if (activeWorkflow) {
+    const stepSet = new Set(activeWorkflow.steps);
+    filtered = filtered.filter(s => stepSet.has(s.name));
+    currentTitle.textContent = activeWorkflow.title;
+  } else {
+    if (activeCat !== 'all') {
+      filtered = filtered.filter(s => s.cat === activeCat);
+    }
+    const catName = categories.find(c => c.id === activeCat)?.name || I18N.all_categories;
+    currentTitle.textContent = searchQuery.trim()
+      ? `"${searchQuery}" ${I18N.search_results || ''}`
+      : `${catName}`;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      filtered = filtered.filter(s =>
+        s.name.toLowerCase().includes(q) ||
+        s.purpose.toLowerCase().includes(q) ||
+        s.when.toLowerCase().includes(q) ||
+        (s.source && s.source.toLowerCase().includes(q))
+      );
+    }
+  }
+
+  if (currentSort === 'name-asc') {
+    filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+  } else if (currentSort === 'name-desc') {
+    filtered = [...filtered].sort((a, b) => b.name.localeCompare(a.name));
+  } else if (currentSort === 'cat') {
+    const catOrder = categories.filter(c => c.id !== 'all').map(c => c.id);
+    filtered = [...filtered].sort((a, b) => {
+      const ci = catOrder.indexOf(a.cat) - catOrder.indexOf(b.cat);
+      if (ci !== 0) return ci;
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  shownCount.textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    cardsGrid.innerHTML = `
+      <div class="no-results">
+        <div class="no-results-icon">
+          <span class="material-symbols-rounded" style="font-size:48px;color:var(--text-3)">search_off</span>
+        </div>
+        <p>${I18N.no_results_title}</p>
+        <small>${I18N.no_results_hint}</small>
+      </div>
+    `;
+    return;
+  }
+
+  cardsGrid.innerHTML = filtered.map((s, i) => makeCard(s, i)).join('');
+}
+
+function makeCard(s, i) {
+  const catObj = categories.find(c => c.id === s.cat);
+  const catColor = catObj ? catObj.color : '#4285f4';
+  const sourceTag = s.source ? `<span class="skill-source-tag">${s.source}</span>` : '';
+  return `
+    <div class="skill-card" style="--card-accent:${catColor};animation-delay:${Math.min(i * 0.025, 0.4)}s">
+      <div class="card-row">
+        <span class="skill-name">${s.name}</span>
+        ${sourceTag}
+        <span class="skill-cat-tag">${catObj ? catObj.name : s.cat}</span>
+      </div>
+      <div class="purpose">${s.purpose}</div>
+      <div class="when-block">
+        <div class="when-label">
+          <span class="material-symbols-rounded">schedule</span>
+          ${I18N.when_label}
+        </div>
+        <div class="when">${s.when}</div>
+      </div>
+    </div>
+  `;
+}
+
+searchInput.addEventListener('input', e => {
+  searchQuery = e.target.value;
+  activeWorkflow = null;
+  wfDetail.classList.remove('active');
+  workflowList.querySelectorAll('.wf-chip').forEach(c => c.classList.remove('active'));
+  backBtn.style.display = 'none';
+  renderCards();
+});
+
+sortSelect.addEventListener('change', e => {
+  currentSort = e.target.value;
+  renderCards();
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === 'Escape') {
+    searchInput.value = '';
+    searchQuery = '';
+    renderCards();
+    searchInput.blur();
+  }
+});
+
+backBtn.addEventListener('click', () => {
+  activeWorkflow = null;
+  wfDetail.classList.remove('active');
+  workflowList.querySelectorAll('.wf-chip').forEach(c => c.classList.remove('active'));
+  backBtn.style.display = 'none';
+  renderCats();
+  renderCards();
+});
+
+totalCount.textContent = skills.length;
+renderWorkflows();
+renderCats();
+renderCards();
+</script>
+</body>
+</html>
