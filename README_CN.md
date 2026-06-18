@@ -1,6 +1,10 @@
 # skills-catalog
 
-> 扫描本地已安装的 AI Agent Skills，生成精美的交互式 HTML 速查目录。
+<p align="right">
+  <strong>中文</strong> · <a href="README.md">English</a>
+</p>
+
+> 🚀 将散落各处的 AI Agent Skills 汇聚成一个惊艳的、可搜索的指令中心 —— 一键扫描 Claude Code、Cursor、Gemini、Codex 等平台，自动生成带智能分类、工作流推荐、多语言界面和精美主题的交互式目录。
 
 **支持平台**：Claude Code · Cursor · Gemini/Antigravity · Codex · Hermes · OpenClaw · 自定义路径
 

@@ -1,6 +1,10 @@
 # skills-catalog
 
-> Scan your locally installed AI Agent Skills and generate a beautiful, interactive HTML catalog.
+<p align="right">
+  <a href="README_CN.md">中文</a> · <strong>English</strong>
+</p>
+
+> 🚀 Turn scattered AI Agent Skills into a stunning, searchable command center — scan Claude Code, Cursor, Gemini, Codex and more, then generate a beautiful interactive catalog with smart categories, workflow hints, multilingual UI, and premium themes.
 
 **Supports**: Claude Code · Cursor · Gemini/Antigravity · Codex · Hermes · OpenClaw · Custom paths
 
