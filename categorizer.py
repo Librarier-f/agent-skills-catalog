@@ -66,7 +66,8 @@ KEYWORD_RULES = [
         "keywords": [
             "crawl", "scrape", "firecrawl", "search", "research",
             "deep-research", "fact-check", "find-docs", "context7",
-            "spider",
+            "spider", "xquik", "x-twitter-scraper", "twitter",
+            "social-media", "social data", "tweet search",
         ],
     },
     # Deployment & API
